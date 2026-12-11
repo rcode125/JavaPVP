@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "JavaPVP GameTests",
+    "description": "Automatic tests for JavaPVP for Bedrock. Never ship this pack.",
+    "uuid": "8d868208-e2b4-498c-b04d-48a12d351c92",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d5020cdb-d2ab-465e-b883-ceacb3834b4a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "cb757d1e-f2c3-4a76-93ef-f5b2800c63b5",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/tests.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7812af20-9201-4c6e-8708-5ab4894dd7c7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.9.0-beta"
+    },
+    {
+      "module_name": "@minecraft/server-gametest",
+      "version": "1.0.0-beta"
+    }
+  ]
+}

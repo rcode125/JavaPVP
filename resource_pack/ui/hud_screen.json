@@ -1,0 +1,249 @@
+{
+  "namespace": "hud",
+  "hud_title_text": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(((#hud_title_text_string - '§j§p') = #hud_title_text_string) and (not (#hud_title_text_string = '§c§e§r')))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "javapvp_indicator_0@hud.javapvp_indicator_0": {}
+          },
+          {
+            "javapvp_indicator_1@hud.javapvp_indicator_1": {}
+          },
+          {
+            "javapvp_indicator_2@hud.javapvp_indicator_2": {}
+          },
+          {
+            "javapvp_indicator_3@hud.javapvp_indicator_3": {}
+          },
+          {
+            "javapvp_indicator_4@hud.javapvp_indicator_4": {}
+          },
+          {
+            "javapvp_indicator_5@hud.javapvp_indicator_5": {}
+          },
+          {
+            "javapvp_indicator_6@hud.javapvp_indicator_6": {}
+          },
+          {
+            "javapvp_indicator_7@hud.javapvp_indicator_7": {}
+          }
+        ]
+      }
+    ]
+  },
+  "javapvp_indicator_0": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_0",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§0')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_1": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_1",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§1')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_2": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_2",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§2')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_3": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_3",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§3')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_4": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_4",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§4')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_5": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_5",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§5')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_6": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_6",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§6')",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "javapvp_indicator_7": {
+    "type": "image",
+    "texture": "textures/ui/javapvp_indicator_7",
+    "size": [
+      16,
+      4
+    ],
+    "offset": [
+      0,
+      12
+    ],
+    "layer": 61,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_title_text_string = '§j§p§7')",
+        "target_property_name": "#visible"
+      }
+    ]
+  }
+}
