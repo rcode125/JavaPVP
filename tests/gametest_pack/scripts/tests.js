@@ -167,7 +167,7 @@ test("shield_rightclick_mode", 400, async (gameTest) => {
 
   // Sneaking no longer blocks: Java stone sword = 5 damage.
   blocker.isSneaking = true;
-  await gameTest.idle(5);
+  await gameTest.idle(15); // the vanilla shield needs a few ticks to go up
   lastDamage.delete(blocker.id);
   attacker.attackEntity(blocker);
   await gameTest.idle(5);
