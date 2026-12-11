@@ -3,6 +3,7 @@ import { registerCommands } from "./commands.js";
 import { setupCooldown } from "./cooldown.js";
 import { setupDamage } from "./damage.js";
 import { setupSweep } from "./sweep.js";
+import { setupShield } from "./shield.js";
 import { WEAPON_KEYS } from "./config.js";
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
@@ -13,3 +14,4 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
 setupCooldown();
 setupDamage();
 setupSweep();
+setupShield();

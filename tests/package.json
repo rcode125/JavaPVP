@@ -7,7 +7,7 @@
     "pretest": "python3 ../scripts/build_addon.py && python3 tools/make_arena.py && python3 tools/prepare_addon.py",
     "test": "npm run --silent test:shipped && npm run --silent test:gametests",
     "test:shipped": "bc-bds run --packs ../behavior_pack --packs ../resource_pack --packs gametest_pack --tag smoke --expect-registered 1 --json .bds/result-shipped.json; status=$?; python3 tools/check_log.py || exit 1; exit $status",
-    "test:gametests": "bc-bds run --packs .build/behavior_pack --packs ../resource_pack --packs gametest_pack --tag javapvp --expect-registered 3 --json .bds/result.json; status=$?; python3 tools/check_log.py || exit 1; exit $status",
+    "test:gametests": "bc-bds run --packs .build/behavior_pack --packs ../resource_pack --packs gametest_pack --tag javapvp --expect-registered 6 --json .bds/result.json; status=$?; python3 tools/check_log.py || exit 1; exit $status",
     "test:inspect": "npm run test:gametests -- --keep-alive",
     "where": "bc-bds where"
   },

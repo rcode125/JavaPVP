@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "JavaPVP for Bedrock Resource Pack v1.0.0",
+    "name": "JavaPVP for Bedrock Resource Pack v1.1.0",
     "description": "Angriffsanzeige und Schwung-Partikel f\u00fcr JavaPVP",
     "uuid": "3e5843f7-6e73-4284-a3d0-f0635c0e0d67",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "90e2330a-24b5-40ef-8b6e-c4c373354e6f",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     }

@@ -1,11 +1,12 @@
 import { EntityDamageCause, system, world } from "@minecraft/server";
 import { getConfig } from "./config.js";
-import { chargeForHit } from "./cooldown.js";
+import { hitInfo } from "./cooldown.js";
 import { heldWeapon, javaDamageOffset } from "./weapons.js";
 
 // Changes the damage of every melee hit by a player:
 //   ((Bedrock damage without crit) + (Java - Bedrock weapon damage)) * (0.2 + 0.8 * charge²)
-// and a crit (x1.5) only counts if the charge is above 0.9, as in Java.
+// and a crit (x1.5) only counts if the charge is above 0.9, as in Java. With attribute swapping
+// the Java damage and the charge come from the weapon held before the hotbar change.
 
 const CRIT = 1.5;
 const sweepHits = new Map(); // entity id -> tick: damage that sweep.js applies itself
@@ -44,12 +45,11 @@ export function setupDamage() {
 
     const config = getConfig();
     if (!config.cooldown && !config.javaDamage) return;
-    const weapon = heldWeapon(player);
-    const charge = config.cooldown ? chargeForHit(player, weapon) : 1;
+    const { charge, weapon } = hitInfo(player);
     const crit = isFallingCrit(player);
 
     let damage = crit ? event.damage / CRIT : event.damage;
-    if (config.javaDamage) damage += javaDamageOffset(weapon);
+    if (config.javaDamage) damage += javaDamageOffset(weapon, heldWeapon(player));
     damage *= config.cooldown ? damageMultiplier(charge) : 1;
     if (crit && (!config.javaCrits || charge > 0.9)) damage *= CRIT;
     event.damage = Math.max(0, damage);

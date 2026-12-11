@@ -44,8 +44,10 @@ Mit *Java-Schaden* wird zu jedem Treffer die Differenz zwischen Java- und Bedroc
 | Diamanthacke | `diamond_hoe` | 4 | 0,25 s (5 Ticks) | 1 | 5 | – |
 | Netherithacke | `netherite_hoe` | 4 | 0,25 s (5 Ticks) | 1 | 6 | – |
 | Dreizack | `trident` | 1,1 | 0,91 s (18,2 Ticks) | 9 | 9 | – |
-| Streitkolben | `mace` | 0,6 | 1,67 s (33,3 Ticks) | 6 | – | – |
+| Streitkolben | `mace` | 0,6 | keine | 6 | – | – |
 | Faust und alle anderen Items | – | 4 | 0,25 s (5 Ticks) | – | – | – |
+
+Der Streitkolben hat **keine Abklingzeit**: Er trifft immer mit voller Kraft.
 
 „–“ beim Bedrock-Schaden: Der Wert ist nicht sicher bekannt, deshalb bleibt der Bedrock-Schaden
 dieser Waffe unverändert – Abklingzeit und Schwungangriff gelten trotzdem.
@@ -59,3 +61,5 @@ dieser Waffe unverändert – Abklingzeit und Schwungangriff gelten trotzdem.
 | Java-Schaden | an | `/jp:javadamage true/false` |
 | Java-Krits | an | `/jp:crits true/false` |
 | Schwung-Schaden | 1 | `/jp:sweepdamage <zahl>` |
+| Attribute-Swap | aus | `/jp:attributeswap true/false` |
+| Schild | Schleichen (Bedrock) | `/jp:shield sneak/rightclick/both` |

@@ -4,9 +4,11 @@ import {
   INDICATOR_MODES, WEAPON_KEYS, getConfig, indicatorMode, onOff, resetConfig, setIndicatorMode, setOption, setSpeed,
 } from "./config.js";
 import { cooldownTicks, weaponFor } from "./weapons.js";
+import { SHIELD_MODES } from "./shield.js";
 
 const WEAPON_ENUM = "jp:weapon";
 const INDICATOR_ENUM = "jp:indicatormode";
+const SHIELD_ENUM = "jp:shieldmode";
 
 const ok = (message) => ({ status: CustomCommandStatus.Success, message });
 const fail = (message) => ({ status: CustomCommandStatus.Failure, message });
@@ -50,12 +52,14 @@ const COMMANDS = [
       const config = getConfig();
       const lines = [
         `§6JavaPVP§r – Abklingzeit ${onOff(config.cooldown)}, Schwungangriff ${onOff(config.sweep)}, `
-          + `Java-Schaden ${onOff(config.javaDamage)}, Java-Krits ${onOff(config.javaCrits)}, Schwung-Schaden §e${config.sweepDamage}§r`,
+          + `Java-Schaden ${onOff(config.javaDamage)}, Java-Krits ${onOff(config.javaCrits)}, Schwung-Schaden §e${config.sweepDamage}§r, `
+          + `Attribute-Swap ${onOff(config.attributeSwap)}, Schild: §e${DATA.shieldModes[config.shieldMode] ?? config.shieldMode}§r`,
       ];
       for (const key of WEAPON_KEYS) {
         const weapon = weaponFor(DATA.weapons[key].item);
         const changed = config.speeds[key] !== undefined ? " §d(geändert)§r" : "";
-        lines.push(`§e${key}§r: ${weapon.speed}/s = ${seconds(cooldownTicks(weapon))}${changed}${weapon.sweep ? " §bSchwung§r" : ""}`);
+        const timing = weapon.noCooldown ? "keine Abklingzeit" : `${weapon.speed}/s = ${seconds(cooldownTicks(weapon))}`;
+        lines.push(`§e${key}§r: ${timing}${changed}${weapon.sweep ? " §bSchwung§r" : ""}`);
       }
       lines.push(`§7Faust/andere Items: ${DATA.fistSpeed}/s = ${seconds(20 / DATA.fistSpeed)}`);
       return ok(lines.join("\n"));
@@ -65,6 +69,18 @@ const COMMANDS = [
   toggle("jp:sweep", "sweep", "Schwungangriff"),
   toggle("jp:javadamage", "javaDamage", "Java-Schaden"),
   toggle("jp:crits", "javaCrits", "Java-Krits (nur aufgeladen)"),
+  toggle("jp:attributeswap", "attributeSwap", "Attribute-Swap"),
+  {
+    name: "jp:shield",
+    description: "Wie das Schild hochgeht: sneak (Bedrock), rightclick (Java) oder both",
+    permission: ADMIN,
+    mandatoryParameters: [{ name: SHIELD_ENUM, type: CustomCommandParamType.Enum }],
+    run(_origin, mode) {
+      if (!SHIELD_MODES.includes(mode)) return fail(`Möglich: ${SHIELD_MODES.join(", ")}`);
+      later(() => setOption("shieldMode", mode));
+      return ok(`Schild: ${DATA.shieldModes[mode]}`);
+    },
+  },
   {
     name: "jp:sweepdamage",
     description: "Setzt den Schaden des Schwungangriffs (Java: 1)",
@@ -121,6 +137,7 @@ const COMMANDS = [
 export function registerCommands(registry) {
   registry.registerEnum(WEAPON_ENUM, WEAPON_KEYS);
   registry.registerEnum(INDICATOR_ENUM, INDICATOR_MODES);
+  registry.registerEnum(SHIELD_ENUM, SHIELD_MODES);
   let registered = 0;
   for (const command of COMMANDS) {
     try {

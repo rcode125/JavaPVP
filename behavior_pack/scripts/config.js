@@ -23,6 +23,7 @@ export function getConfig() {
       for (const key of Object.keys(DATA.defaults)) {
         if (typeof saved[key] === typeof DATA.defaults[key]) cache[key] = saved[key];
       }
+      if (!Object.keys(DATA.shieldModes).includes(cache.shieldMode)) cache.shieldMode = DATA.defaults.shieldMode;
       // Speed overrides only stay if the weapon table is the same as when they were set.
       if (saved.version === DATA.version && saved.speeds && typeof saved.speeds === "object") {
         for (const [key, speed] of Object.entries(saved.speeds)) {

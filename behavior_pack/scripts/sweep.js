@@ -1,9 +1,8 @@
 import { EntityDamageCause, world } from "@minecraft/server";
 import { DATA } from "./data.js";
 import { getConfig } from "./config.js";
-import { chargeForHit } from "./cooldown.js";
+import { hitInfo } from "./cooldown.js";
 import { markSweepHit } from "./damage.js";
-import { heldWeapon } from "./weapons.js";
 
 // Java sweeping attack: a fully charged sword hit while standing on the ground and not
 // sprinting also hits every other living entity next to the target (1 block around it,
@@ -79,9 +78,7 @@ export function setupSweep() {
     if (player?.typeId !== "minecraft:player" || !player.isValid || !target?.isValid) return;
     const config = getConfig();
     if (!config.sweep) return;
-    const weapon = heldWeapon(player);
-    if (!weapon.sweep) return;
-    const charge = config.cooldown ? chargeForHit(player, weapon) : 1;
+    const { charge, weapon } = hitInfo(player);
     if (!canSweep(player, weapon, charge)) return;
     try {
       sweep(player, target);

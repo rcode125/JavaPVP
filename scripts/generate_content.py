@@ -62,6 +62,8 @@ SPECIAL = {
     "mace": ("Streitkolben", 0.6, 6, None, False),
 }
 
+NO_COOLDOWN = {"mace"}  # always hits with full charge (wish of the server owner)
+
 FIST_SPEED = 4.0  # empty hand and every other item: 4 attacks per second, as in Java
 
 
@@ -74,11 +76,11 @@ def weapon_table():
             key = f"{tier}_{kind}"
             rows.append({
                 "key": key, "item": f"minecraft:{key}", "name": f"{TIER_NAMES[tier]}{kind_name.lower()}",
-                "speed": speed, "java": java, "bedrock": bedrock, "sweep": sweep,
+                "speed": speed, "java": java, "bedrock": bedrock, "sweep": sweep, "noCooldown": key in NO_COOLDOWN,
             })
     for key, (name, speed, java, bedrock, sweep) in SPECIAL.items():
         rows.append({"key": key, "item": f"minecraft:{key}", "name": name, "speed": speed,
-                     "java": java, "bedrock": bedrock, "sweep": sweep})
+                     "java": java, "bedrock": bedrock, "sweep": sweep, "noCooldown": key in NO_COOLDOWN})
     return rows
 
 
@@ -88,7 +90,11 @@ DEFAULTS = {
     "javaDamage": True,  # Java damage values per weapon
     "javaCrits": True,   # critical hits only with an almost full cooldown
     "sweepDamage": 1,    # damage of a sweep to every other target (Java without Sweeping Edge: 1)
+    "attributeSwap": False,  # Java 1.21 attribute swapping (hit right after a hotbar change uses the old weapon)
+    "shieldMode": "sneak",   # sneak (Bedrock) / rightclick (Java) / both
 }
+
+SHIELD_MODES = {"sneak": "Schleichen (Bedrock)", "rightclick": "Rechtsklick (Java)", "both": "beides"}
 
 # ---------------------------------------------------------------- attack indicator (HUD)
 #
@@ -260,13 +266,14 @@ def generate_packs():
 def generate_script_data():
     weapons = {}
     for row in weapon_table():
-        weapons[row["key"]] = {k: row[k] for k in ("item", "name", "speed", "java", "bedrock", "sweep")}
+        weapons[row["key"]] = {k: row[k] for k in ("item", "name", "speed", "java", "bedrock", "sweep", "noCooldown")}
     data = {
         "version": CONFIG_VERSION,
         "fistSpeed": FIST_SPEED,
         "defaults": DEFAULTS,
         "indicator": {"prefix": INDICATOR_PREFIX, "frames": INDICATOR_FRAMES},
         "sweepParticle": SWEEP_PARTICLE,
+        "shieldModes": SHIELD_MODES,
         "weapons": weapons,
     }
     body = json.dumps(data, indent=2, ensure_ascii=False)
@@ -298,13 +305,15 @@ def generate_guide():
     ]
     for row in weapon_table():
         cooldown = 20 / row["speed"]
+        timing = "keine" if row["noCooldown"] else f"{number(round(cooldown / 20, 2))} s ({number(round(cooldown, 1))} Ticks)"
         lines.append(
-            f"| {row['name']} | `{row['key']}` | {number(row['speed'])} | {number(round(cooldown / 20, 2))} s "
-            f"({number(round(cooldown, 1))} Ticks) | {number(row['java'])} | {number(row['bedrock'])} | "
+            f"| {row['name']} | `{row['key']}` | {number(row['speed'])} | {timing} | {number(row['java'])} | {number(row['bedrock'])} | "
             f"{'ja' if row['sweep'] else '–'} |"
         )
     lines += [
         f"| Faust und alle anderen Items | – | {number(FIST_SPEED)} | 0,25 s (5 Ticks) | – | – | – |",
+        "",
+        "Der Streitkolben hat **keine Abklingzeit**: Er trifft immer mit voller Kraft.",
         "",
         "„–“ beim Bedrock-Schaden: Der Wert ist nicht sicher bekannt, deshalb bleibt der Bedrock-Schaden",
         "dieser Waffe unverändert – Abklingzeit und Schwungangriff gelten trotzdem.",
@@ -318,6 +327,8 @@ def generate_guide():
         f"| Java-Schaden | {'an' if DEFAULTS['javaDamage'] else 'aus'} | `/jp:javadamage true/false` |",
         f"| Java-Krits | {'an' if DEFAULTS['javaCrits'] else 'aus'} | `/jp:crits true/false` |",
         f"| Schwung-Schaden | {number(DEFAULTS['sweepDamage'])} | `/jp:sweepdamage <zahl>` |",
+        f"| Attribute-Swap | {'an' if DEFAULTS['attributeSwap'] else 'aus'} | `/jp:attributeswap true/false` |",
+        f"| Schild | {SHIELD_MODES[DEFAULTS['shieldMode']]} | `/jp:shield sneak/rightclick/both` |",
         "",
     ]
     (ROOT / "WAFFEN.md").write_text("\n".join(lines), encoding="utf-8")

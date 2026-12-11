@@ -7,13 +7,20 @@ export const DATA = {
     "sweep": true,
     "javaDamage": true,
     "javaCrits": true,
-    "sweepDamage": 1
+    "sweepDamage": 1,
+    "attributeSwap": false,
+    "shieldMode": "sneak"
   },
   "indicator": {
     "prefix": "§j§p",
     "frames": 8
   },
   "sweepParticle": "javapvp:sweep_attack",
+  "shieldModes": {
+    "sneak": "Schleichen (Bedrock)",
+    "rightclick": "Rechtsklick (Java)",
+    "both": "beides"
+  },
   "weapons": {
     "wooden_sword": {
       "item": "minecraft:wooden_sword",
@@ -21,7 +28,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 4,
       "bedrock": 5,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "stone_sword": {
       "item": "minecraft:stone_sword",
@@ -29,7 +37,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 5,
       "bedrock": 6,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "copper_sword": {
       "item": "minecraft:copper_sword",
@@ -37,7 +46,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 5,
       "bedrock": null,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "iron_sword": {
       "item": "minecraft:iron_sword",
@@ -45,7 +55,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 6,
       "bedrock": 7,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "golden_sword": {
       "item": "minecraft:golden_sword",
@@ -53,7 +64,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 4,
       "bedrock": 5,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "diamond_sword": {
       "item": "minecraft:diamond_sword",
@@ -61,7 +73,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 7,
       "bedrock": 8,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "netherite_sword": {
       "item": "minecraft:netherite_sword",
@@ -69,7 +82,8 @@ export const DATA = {
       "speed": 1.6,
       "java": 8,
       "bedrock": 9,
-      "sweep": true
+      "sweep": true,
+      "noCooldown": false
     },
     "wooden_axe": {
       "item": "minecraft:wooden_axe",
@@ -77,7 +91,8 @@ export const DATA = {
       "speed": 0.8,
       "java": 7,
       "bedrock": 4,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "stone_axe": {
       "item": "minecraft:stone_axe",
@@ -85,7 +100,8 @@ export const DATA = {
       "speed": 0.8,
       "java": 9,
       "bedrock": 5,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "copper_axe": {
       "item": "minecraft:copper_axe",
@@ -93,7 +109,8 @@ export const DATA = {
       "speed": 0.8,
       "java": 9,
       "bedrock": null,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "iron_axe": {
       "item": "minecraft:iron_axe",
@@ -101,7 +118,8 @@ export const DATA = {
       "speed": 0.9,
       "java": 9,
       "bedrock": 6,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "golden_axe": {
       "item": "minecraft:golden_axe",
@@ -109,7 +127,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 7,
       "bedrock": 4,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "diamond_axe": {
       "item": "minecraft:diamond_axe",
@@ -117,7 +136,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 9,
       "bedrock": 7,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "netherite_axe": {
       "item": "minecraft:netherite_axe",
@@ -125,7 +145,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 10,
       "bedrock": 8,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "wooden_pickaxe": {
       "item": "minecraft:wooden_pickaxe",
@@ -133,7 +154,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 2,
       "bedrock": 3,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "stone_pickaxe": {
       "item": "minecraft:stone_pickaxe",
@@ -141,7 +163,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 3,
       "bedrock": 4,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "copper_pickaxe": {
       "item": "minecraft:copper_pickaxe",
@@ -149,7 +172,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 3,
       "bedrock": null,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "iron_pickaxe": {
       "item": "minecraft:iron_pickaxe",
@@ -157,7 +181,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 4,
       "bedrock": 5,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "golden_pickaxe": {
       "item": "minecraft:golden_pickaxe",
@@ -165,7 +190,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 2,
       "bedrock": 3,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "diamond_pickaxe": {
       "item": "minecraft:diamond_pickaxe",
@@ -173,7 +199,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 5,
       "bedrock": 6,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "netherite_pickaxe": {
       "item": "minecraft:netherite_pickaxe",
@@ -181,7 +208,8 @@ export const DATA = {
       "speed": 1.2,
       "java": 6,
       "bedrock": 7,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "wooden_shovel": {
       "item": "minecraft:wooden_shovel",
@@ -189,7 +217,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 2.5,
       "bedrock": 2,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "stone_shovel": {
       "item": "minecraft:stone_shovel",
@@ -197,7 +226,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 3.5,
       "bedrock": 3,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "copper_shovel": {
       "item": "minecraft:copper_shovel",
@@ -205,7 +235,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 3.5,
       "bedrock": null,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "iron_shovel": {
       "item": "minecraft:iron_shovel",
@@ -213,7 +244,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 4.5,
       "bedrock": 4,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "golden_shovel": {
       "item": "minecraft:golden_shovel",
@@ -221,7 +253,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 2.5,
       "bedrock": 2,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "diamond_shovel": {
       "item": "minecraft:diamond_shovel",
@@ -229,7 +262,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 5.5,
       "bedrock": 5,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "netherite_shovel": {
       "item": "minecraft:netherite_shovel",
@@ -237,7 +271,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 6.5,
       "bedrock": 6,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "wooden_hoe": {
       "item": "minecraft:wooden_hoe",
@@ -245,7 +280,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 1,
       "bedrock": 2,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "stone_hoe": {
       "item": "minecraft:stone_hoe",
@@ -253,7 +289,8 @@ export const DATA = {
       "speed": 2.0,
       "java": 1,
       "bedrock": 3,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "copper_hoe": {
       "item": "minecraft:copper_hoe",
@@ -261,7 +298,8 @@ export const DATA = {
       "speed": 2.0,
       "java": 1,
       "bedrock": null,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "iron_hoe": {
       "item": "minecraft:iron_hoe",
@@ -269,7 +307,8 @@ export const DATA = {
       "speed": 3.0,
       "java": 1,
       "bedrock": 4,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "golden_hoe": {
       "item": "minecraft:golden_hoe",
@@ -277,7 +316,8 @@ export const DATA = {
       "speed": 1.0,
       "java": 1,
       "bedrock": 2,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "diamond_hoe": {
       "item": "minecraft:diamond_hoe",
@@ -285,7 +325,8 @@ export const DATA = {
       "speed": 4.0,
       "java": 1,
       "bedrock": 5,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "netherite_hoe": {
       "item": "minecraft:netherite_hoe",
@@ -293,7 +334,8 @@ export const DATA = {
       "speed": 4.0,
       "java": 1,
       "bedrock": 6,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "trident": {
       "item": "minecraft:trident",
@@ -301,7 +343,8 @@ export const DATA = {
       "speed": 1.1,
       "java": 9,
       "bedrock": 9,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": false
     },
     "mace": {
       "item": "minecraft:mace",
@@ -309,7 +352,8 @@ export const DATA = {
       "speed": 0.6,
       "java": 6,
       "bedrock": null,
-      "sweep": false
+      "sweep": false,
+      "noCooldown": true
     }
   }
 };

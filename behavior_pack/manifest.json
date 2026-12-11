@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "JavaPVP for Bedrock Behavior Pack v1.0.0",
+    "name": "JavaPVP for Bedrock Behavior Pack v1.1.0",
     "description": "Java-PvP: Angriffs-Abklingzeit, Schwungangriff, Java-Schaden",
     "uuid": "7812af20-9201-4c6e-8708-5ab4894dd7c7",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "385187f3-72a9-426a-bc60-d9e7c03ba53e",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     },
@@ -31,7 +31,7 @@
       "uuid": "ca001704-bbad-4aa2-bdbe-25872c16285a",
       "version": [
         1,
-        0,
+        1,
         0
       ],
       "entry": "scripts/main.js"
@@ -42,7 +42,7 @@
       "uuid": "3e5843f7-6e73-4284-a3d0-f0635c0e0d67",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     },

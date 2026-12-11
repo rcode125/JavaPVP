@@ -5,7 +5,7 @@ import { getConfig } from "./config.js";
 // Item type id -> weapon key, e.g. "minecraft:diamond_sword" -> "diamond_sword".
 const BY_ITEM = new Map(Object.entries(DATA.weapons).map(([key, weapon]) => [weapon.item, key]));
 
-const FIST = { key: undefined, name: "Faust", speed: DATA.fistSpeed, java: null, bedrock: null, sweep: false };
+const FIST = { key: undefined, name: "Faust", speed: DATA.fistSpeed, java: 1, bedrock: 1, sweep: false, noCooldown: false };
 
 /** Weapon data for an item type id; empty hand and unknown items count as a fist (as in Java). */
 export function weaponFor(typeId) {
@@ -32,8 +32,11 @@ export function cooldownTicks(weapon) {
   return 20 / weapon.speed;
 }
 
-/** Extra damage per hit to reach the Java value (0 if the Bedrock value is unknown). */
-export function javaDamageOffset(weapon) {
-  if (typeof weapon.java !== "number" || typeof weapon.bedrock !== "number") return 0;
-  return weapon.java - weapon.bedrock;
+/**
+ * Extra damage per hit to reach the Java value of `weapon`; Bedrock computed the damage of
+ * `held` (a different item after an attribute swap). 0 if a value is unknown.
+ */
+export function javaDamageOffset(weapon, held = weapon) {
+  if (typeof weapon.java !== "number" || typeof held.bedrock !== "number") return 0;
+  return weapon.java - held.bedrock;
 }

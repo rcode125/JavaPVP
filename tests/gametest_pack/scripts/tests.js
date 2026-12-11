@@ -119,6 +119,73 @@ test("sword_sweep_hits_neighbour_axe_does_not", 300, async (gameTest) => {
   gameTest.succeed();
 });
 
+// ---------------------------------------------------------------- mace: no cooldown
+
+test("mace_has_no_cooldown", 300, async (gameTest) => {
+  const player = spawnPlayer(gameTest, 3, 3, "jp_mace", "minecraft:mace");
+  const golem = gameTest.spawnWithoutBehaviors("minecraft:iron_golem", { x: 3, y: FLOOR + 1, z: 5 });
+  await gameTest.idle(60);
+  const full = await hit(gameTest, player, golem);
+  await sinceLastHit(gameTest, player, 11); // Java mace: 33 ticks cooldown, here none
+  const quick = await hit(gameTest, player, golem);
+  gameTest.assert(full > 0 && near(quick, full, 0.05), `Schneller Mace-Schlag machte ${quick.toFixed(2)} statt ${full.toFixed(2)}`);
+  gameTest.succeed();
+});
+
+// ---------------------------------------------------------------- attribute swapping
+
+test("attribute_swap_on_and_off", 400, async (gameTest) => {
+  const player = spawnPlayer(gameTest, 8, 3, "jp_swap", "minecraft:diamond_axe");
+  player.setItem(new ItemStack("minecraft:stick", 1), 1, false);
+  const golem = gameTest.spawnWithoutBehaviors("minecraft:iron_golem", { x: 8, y: FLOOR + 1, z: 5 });
+
+  command(gameTest, "jp:attributeswap true");
+  await gameTest.idle(40);
+  player.selectedSlotIndex = 1; // swap to the stick and hit in the same tick
+  const swapped = await hit(gameTest, player, golem);
+  gameTest.assert(near(swapped, 9), `Mit Attribute-Swap machte der Stock ${swapped.toFixed(2)} statt 9 (Diamantaxt)`);
+
+  command(gameTest, "jp:attributeswap false");
+  player.selectedSlotIndex = 0;
+  await gameTest.idle(40);
+  player.selectedSlotIndex = 1;
+  const plain = await hit(gameTest, player, golem);
+  gameTest.assert(near(plain, 1), `Ohne Attribute-Swap machte der Stock ${plain.toFixed(2)} statt 1`);
+  gameTest.succeed();
+});
+
+// ---------------------------------------------------------------- shield modes
+
+test("shield_rightclick_mode", 400, async (gameTest) => {
+  const attacker = spawnPlayer(gameTest, 3, 8, "jp_shield_att", "minecraft:stone_sword");
+  const blocker = spawnPlayer(gameTest, 3, 10, "jp_shield_blk", "minecraft:shield");
+  blocker.lookAtEntity(attacker);
+  attacker.lookAtEntity(blocker);
+  command(gameTest, "jp:shield rightclick");
+  await gameTest.idle(30);
+
+  // Sneaking no longer blocks: Java stone sword = 5 damage.
+  blocker.isSneaking = true;
+  await gameTest.idle(5);
+  const before = health(blocker);
+  attacker.attackEntity(blocker);
+  await gameTest.idle(5);
+  const sneakDamage = before - health(blocker);
+  blocker.isSneaking = false;
+  gameTest.assert(near(sneakDamage, 5), `Schleichen hat geblockt oder falsch Schaden gemacht: ${sneakDamage}`);
+
+  // Right-click raises the shield: the hit is blocked.
+  await gameTest.idle(30);
+  blocker.useItemInSlot(0);
+  await gameTest.idle(2);
+  const raised = health(blocker);
+  attacker.attackEntity(blocker);
+  await gameTest.idle(5);
+  command(gameTest, "jp:shield sneak");
+  gameTest.assert(health(blocker) === raised, `Rechtsklick-Schild hat nicht geblockt (${raised - health(blocker)} Schaden)`);
+  gameTest.succeed();
+});
+
 // ---------------------------------------------------------------- smoke test of the shipped pack
 
 registerAsync("jp", "smoke_shipped_addon_loads", async (gameTest) => {
