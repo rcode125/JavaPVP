@@ -3,7 +3,7 @@
 //
 // Tests run in parallel and the settings are world-wide, so only one test changes them,
 // and only to values the other tests do not depend on.
-import { GameMode, ItemStack, system, world } from "@minecraft/server";
+import { EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
 import { registerAsync } from "@minecraft/server-gametest";
 
 const TAG = "javapvp";
@@ -159,6 +159,7 @@ test("attribute_swap_on_and_off", 400, async (gameTest) => {
 test("shield_rightclick_mode", 400, async (gameTest) => {
   const attacker = spawnPlayer(gameTest, 3, 8, "jp_shield_att", "minecraft:stone_sword");
   const blocker = spawnPlayer(gameTest, 3, 10, "jp_shield_blk", "minecraft:shield");
+  blocker.getComponent("minecraft:equippable").setEquipment(EquipmentSlot.Offhand, new ItemStack("minecraft:shield", 1));
   blocker.lookAtEntity(attacker);
   attacker.lookAtEntity(blocker);
   command(gameTest, "jp:shield rightclick");
@@ -167,10 +168,10 @@ test("shield_rightclick_mode", 400, async (gameTest) => {
   // Sneaking no longer blocks: Java stone sword = 5 damage.
   blocker.isSneaking = true;
   await gameTest.idle(5);
-  const before = health(blocker);
+  lastDamage.delete(blocker.id);
   attacker.attackEntity(blocker);
   await gameTest.idle(5);
-  const sneakDamage = before - health(blocker);
+  const sneakDamage = lastDamage.get(blocker.id) ?? 0;
   blocker.isSneaking = false;
   gameTest.assert(near(sneakDamage, 5), `Schleichen hat geblockt oder falsch Schaden gemacht: ${sneakDamage}`);
 
@@ -178,11 +179,11 @@ test("shield_rightclick_mode", 400, async (gameTest) => {
   await gameTest.idle(30);
   blocker.useItemInSlot(0);
   await gameTest.idle(2);
-  const raised = health(blocker);
+  lastDamage.delete(blocker.id);
   attacker.attackEntity(blocker);
   await gameTest.idle(5);
   command(gameTest, "jp:shield sneak");
-  gameTest.assert(health(blocker) === raised, `Rechtsklick-Schild hat nicht geblockt (${raised - health(blocker)} Schaden)`);
+  gameTest.assert(!lastDamage.has(blocker.id), `Rechtsklick-Schild hat nicht geblockt (${lastDamage.get(blocker.id)} Schaden)`);
   gameTest.succeed();
 });
 
